@@ -1,0 +1,17 @@
+# Playwright
+node_modules/
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/
+
+# Reports
+/custom-report/
+/allure-results/
+/allure-report/
+
+# Secrets - never commit real credentials
+.env
+.env.*
+!.env.example

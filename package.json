@@ -1,0 +1,17 @@
+{
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^26.6.11",
+    "allure-playwright": "^3.16.0"
+  },
+  "scripts": {
+    "test": "playwright test",
+    "test:login": "playwright test tests/specs/login",
+    "report": "playwright show-report",
+    "browsers": "playwright install chromium"
+  },
+  "dependencies": {
+    "@axe-core/playwright": "^4.13.0",
+    "dotenv": "^18.0.10"
+  }
+}

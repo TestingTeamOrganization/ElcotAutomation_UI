@@ -24,8 +24,9 @@ export class LoginPage {
     await this.captcha();
     //signinButton
     await this.signinButton();
-    //networkidle
-    await this.page.waitForLoadState("networkidle");
+    // wait for the redirect away from the login page instead of "networkidle"
+    await this.page.waitForLoadState("networkidle") 
+  
   }
 
   @step

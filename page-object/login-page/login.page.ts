@@ -25,8 +25,19 @@ export class LoginPage {
     //signinButton
     await this.signinButton();
     // wait for the redirect away from the login page instead of "networkidle"
-    await this.page.waitForLoadState("networkidle") 
-  
+    //await this.page.waitForLoadState("networkidle") 
+
+    //dashboard title in header
+    const headerTitle = this.page.getByRole("banner").getByText("Dashboard", { exact: true });
+    await expect(headerTitle).toBeVisible();
+    //dashboard page heading
+    const dashboard = this.page.getByRole("heading", {
+      name: "Purchase & Operations Dashboard",
+      exact: true,
+    });
+    await expect(dashboard).toBeVisible();
+    console.log("Dashboard is present");
+
   }
 
   @step
@@ -55,6 +66,11 @@ export class LoginPage {
 
   @step
   async logout() {
-
+    //profile menu
+    await this.page.locator("button.user-chip").click();
+    //sign out
+    await this.page.getByRole("menuitem", { name: "Sign out", exact: true }).click();
+    //back on login page
+    await expect(this.page.locator('input[autocomplete="username"]')).toBeVisible();
   }
 }

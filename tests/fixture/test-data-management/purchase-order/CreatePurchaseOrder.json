@@ -1,0 +1,65 @@
+{
+  "menu": { "group": "Workflow", "item": "Purchase Order" },
+  "listPage": { "headerTitle": "Purchase Order", "heading": "Purchase Orders" },
+  "createHeading": "Create Purchase Order",
+  "steps": {
+    "productDetails": "Product Details",
+    "consigneeDetails": "Consignee Details",
+    "productAssignment": "Product Assignment",
+    "termsAndCondition": "Terms & Condition"
+  },
+  "poDetails": {
+    "poNumberPrefix": "AUTOPO",
+    "poDateOffsetDays": -1,
+    "gstOption": "No",
+    "billingAddress": "12, Gandhi Road, Gandhipuram, Coimbatore, Tamil Nadu",
+    "contactName": "Ramesh Kumar",
+    "contactNumber": "9876543210",
+    "landlineNumber": "0422-2456789",
+    "email": "ramesh.kumar@example.com",
+    "district": "Coimbatore",
+    "pinCode": "641012",
+    "preparedBy": "Tester",
+    "poType": "Product",
+    "itemCount": "2",
+    "consigneeCount": "2",
+    "toast":"PO details saved."
+  },
+      "products": [
+    {
+      "tenderCode": "E-ANGADI-ST-IT02-2026-0018",
+      "itemCode": "ST-IT02-2026-0018-001",
+      "qty": "2",
+      "tax": "Without Tax",
+      "discount": "5",
+      "deliveryDueDays": "2",
+      "ldType": "Per Day",
+      "ldPercent": "0.5",
+      "ldMaxPercent": "10",
+      "warranty": "Yes",
+      "expectedWarrantyDuration": "3",
+      "toast": "Product added."
+    }
+  ],
+    "consignees": [
+    {
+      "address": "45, Perundurai Road, Near Bus Stand, Erode, Tamil Nadu",
+      "district": "Erode",
+      "pincode": "638011",
+      "contactName": "Suresh Babu",
+      "contactNumber": "9123456780"
+    }
+  ],
+  "assignment": {
+    "consigneeNo": "1",
+    "qty": "2",
+    "toast": "Batch {batchId} assigned."
+  },
+  "terms": {
+    "delivery": "DC Only Required",
+    "bgPercent": "5",
+    "bgMonths": "12",
+    "attachment": "Sample Purchase Order.pdf",
+    "toast": "Purchase order saved."
+  }
+}

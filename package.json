@@ -1,6 +1,6 @@
 {
   "devDependencies": {
-    "@playwright/test": "^1.65.2",
+    "@playwright/test": "1.65.2",
     "@types/node": "^26.6.11",
     "allure-playwright": "^3.16.0"
   },
@@ -11,7 +11,7 @@
     "browsers": "playwright install chromium"
   },
   "dependencies": {
-    "@axe-core/playwright": "^4.13.0",
+    "@axe-core/playwright": "^4.14.1",
     "dotenv": "^18.0.10"
   }
 }

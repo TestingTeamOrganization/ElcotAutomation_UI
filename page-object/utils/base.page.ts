@@ -52,15 +52,22 @@ export abstract class BasePage {
    * @param option option text; if empty or not listed, the first real option is picked
    */
   @step
-  async chooseFromSearchSelect(label: string, option?: string) {
+  async chooseFromSearchSelect(label: string, option?: string, exact: boolean = false) {
     const toggle = this.fieldByLabel(label);
     await toggle.click();
     const options = this.page.getByRole('listbox', { name: 'Options' }).getByRole('option');
     //index 0 is the placeholder ("Select ..."), real options start at 1
     const firstRealOption = options.nth(1);
     await expect(firstRealOption).toBeVisible();
-    const wanted = options.filter({ hasText: option ?? '' }).first();
-    const target = option && (await wanted.count()) > 0 ? wanted : firstRealOption;
+        let target: Locator;
+    if (exact && option) {
+      //exact: the option must exist with exactly this text - no fallback, so a wrong mapping fails the test
+      target = this.page.getByRole('listbox', { name: 'Options' }).getByRole('option', { name: option, exact: true });
+    } else {
+      //"any" option, or "this option if listed, otherwise the first real one"
+      const wanted = options.filter({ hasText: option ?? '' }).first();
+      target = option && (await wanted.count()) > 0 ? wanted : firstRealOption;
+    }
     await target.click();
     //placeholder is gone once a value is chosen
     await expect(toggle).not.toHaveClass(/is-placeholder/);
@@ -90,8 +97,22 @@ export abstract class BasePage {
 
   @step
   async verifyToast(message: string) {
-    await expect(this.page.locator('.toast-message').filter({ hasText: message })).toBeVisible();
-    console.log(`Toast verified: ${message}`);
+        await expect(this.toastMessage(message)).toBeVisible();
+       console.log(`Toast verified: ${message}`);
+  }
+
+  /** Toast with the given text. Used by verifyToast and by screens that wait for one of several results */
+  toastMessage(message: string): Locator {
+    return this.page.locator('.toast-message').filter({ hasText: message });
+  }
+
+  /** Closes the open dialog with its Cancel button and waits until it is gone */
+  @step
+  async cancelDialog() {
+    const dialog = this.page.getByRole('dialog');
+    await dialog.getByRole('button', { name: 'Cancel', exact: true }).click();
+    await expect(dialog).toBeHidden();
+    console.log('Dialog cancelled');
   }
 
   /**

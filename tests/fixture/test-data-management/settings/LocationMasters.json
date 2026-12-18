@@ -1,0 +1,45 @@
+{
+  "menuGroup": "Setting",
+  "errorToast": "Please correct the highlighted fields.",
+  "deletedToast": "{name} deleted.",
+  "state": {
+    "menu": "State",
+    "headerTitle": "State",
+    "heading": "State Creation",
+    "createButton": "Create State",
+    "dialogTitle": "Add state",
+    "searchLabel": "Search states",
+    "confirmDeleteButton": "Delete state",
+    "createdToast": "State created successfully.",
+    "duplicateError": "A state with this name already exists.",
+    "name": "Automation State",
+    "status": "Active"
+  },
+  "district": {
+    "menu": "District",
+    "headerTitle": "District",
+    "heading": "District Creation",
+    "createButton": "Create District",
+    "dialogTitle": "Add district",
+    "searchLabel": "Search districts",
+    "confirmDeleteButton": "Delete district",
+    "createdToast": "District created successfully.",
+    "duplicateError": "This district already exists in the selected state.",
+    "name": "Automation District",
+    "status": "Active"
+  },
+  "city": {
+    "menu": "City",
+    "headerTitle": "City",
+    "heading": "City Creation",
+    "createButton": "Create City",
+    "dialogTitle": "Add city",
+    "searchLabel": "Search cities",
+    "confirmDeleteButton": "Delete city",
+    "createdToast": "City created successfully.",
+    "duplicateError": "This city already exists in the selected district.",
+    "name": "Automation City",
+    "pincode": "641012",
+    "status": "Active"
+  }
+}
